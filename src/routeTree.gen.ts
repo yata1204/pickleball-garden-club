@@ -10,33 +10,130 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MypageRouteImport } from './routes/mypage'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as BookingLessonIdRouteImport } from './routes/booking.$lessonId'
+import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
+import { Route as AdminLessonsNewRouteImport } from './routes/admin.lessons.new'
+import { Route as AdminLessonsLessonIdEditRouteImport } from './routes/admin.lessons.$lessonId.edit'
+import { Route as AdminLessonsLessonIdReservationsRouteImport } from './routes/admin.lessons.$lessonId.reservations'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MypageRoute = MypageRouteImport.update({
+  id: '/mypage',
+  path: '/mypage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingLessonIdRoute = BookingLessonIdRouteImport.update({
+  id: '/booking/$lessonId',
+  path: '/booking/$lessonId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
+  id: '/lessons/$lessonId',
+  path: '/lessons/$lessonId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLessonsNewRoute = AdminLessonsNewRouteImport.update({
+  id: '/admin/lessons/new',
+  path: '/admin/lessons/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLessonsLessonIdEditRoute =
+  AdminLessonsLessonIdEditRouteImport.update({
+    id: '/admin/lessons/$lessonId/edit',
+    path: '/admin/lessons/$lessonId/edit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AdminLessonsLessonIdReservationsRoute =
+  AdminLessonsLessonIdReservationsRouteImport.update({
+    id: '/admin/lessons/$lessonId/reservations',
+    path: '/admin/lessons/$lessonId/reservations',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/mypage': typeof MypageRoute
+  '/booking/$lessonId': typeof BookingLessonIdRoute
+  '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/lessons/new': typeof AdminLessonsNewRoute
+  '/admin/lessons/$lessonId/edit': typeof AdminLessonsLessonIdEditRoute
+  '/admin/lessons/$lessonId/reservations': typeof AdminLessonsLessonIdReservationsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/mypage': typeof MypageRoute
+  '/booking/$lessonId': typeof BookingLessonIdRoute
+  '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/admin/lessons/new': typeof AdminLessonsNewRoute
+  '/admin/lessons/$lessonId/edit': typeof AdminLessonsLessonIdEditRoute
+  '/admin/lessons/$lessonId/reservations': typeof AdminLessonsLessonIdReservationsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/mypage': typeof MypageRoute
+  '/booking/$lessonId': typeof BookingLessonIdRoute
+  '/lessons/$lessonId': typeof LessonsLessonIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/lessons/new': typeof AdminLessonsNewRoute
+  '/admin/lessons/$lessonId/edit': typeof AdminLessonsLessonIdEditRoute
+  '/admin/lessons/$lessonId/reservations': typeof AdminLessonsLessonIdReservationsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/mypage'
+    | '/booking/$lessonId'
+    | '/lessons/$lessonId'
+    | '/admin/'
+    | '/admin/lessons/new'
+    | '/admin/lessons/$lessonId/edit'
+    | '/admin/lessons/$lessonId/reservations'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/mypage'
+    | '/booking/$lessonId'
+    | '/lessons/$lessonId'
+    | '/admin'
+    | '/admin/lessons/new'
+    | '/admin/lessons/$lessonId/edit'
+    | '/admin/lessons/$lessonId/reservations'
+  id:
+    | '__root__'
+    | '/'
+    | '/mypage'
+    | '/booking/$lessonId'
+    | '/lessons/$lessonId'
+    | '/admin/'
+    | '/admin/lessons/new'
+    | '/admin/lessons/$lessonId/edit'
+    | '/admin/lessons/$lessonId/reservations'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MypageRoute: typeof MypageRoute
+  BookingLessonIdRoute: typeof BookingLessonIdRoute
+  LessonsLessonIdRoute: typeof LessonsLessonIdRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminLessonsNewRoute: typeof AdminLessonsNewRoute
+  AdminLessonsLessonIdEditRoute: typeof AdminLessonsLessonIdEditRoute
+  AdminLessonsLessonIdReservationsRoute: typeof AdminLessonsLessonIdReservationsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +145,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mypage': {
+      id: '/mypage'
+      path: '/mypage'
+      fullPath: '/mypage'
+      preLoaderRoute: typeof MypageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/booking/$lessonId': {
+      id: '/booking/$lessonId'
+      path: '/booking/$lessonId'
+      fullPath: '/booking/$lessonId'
+      preLoaderRoute: typeof BookingLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lessons/$lessonId': {
+      id: '/lessons/$lessonId'
+      path: '/lessons/$lessonId'
+      fullPath: '/lessons/$lessonId'
+      preLoaderRoute: typeof LessonsLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/lessons/new': {
+      id: '/admin/lessons/new'
+      path: '/admin/lessons/new'
+      fullPath: '/admin/lessons/new'
+      preLoaderRoute: typeof AdminLessonsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/lessons/$lessonId/edit': {
+      id: '/admin/lessons/$lessonId/edit'
+      path: '/admin/lessons/$lessonId/edit'
+      fullPath: '/admin/lessons/$lessonId/edit'
+      preLoaderRoute: typeof AdminLessonsLessonIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/lessons/$lessonId/reservations': {
+      id: '/admin/lessons/$lessonId/reservations'
+      path: '/admin/lessons/$lessonId/reservations'
+      fullPath: '/admin/lessons/$lessonId/reservations'
+      preLoaderRoute: typeof AdminLessonsLessonIdReservationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MypageRoute: MypageRoute,
+  BookingLessonIdRoute: BookingLessonIdRoute,
+  LessonsLessonIdRoute: LessonsLessonIdRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminLessonsNewRoute: AdminLessonsNewRoute,
+  AdminLessonsLessonIdEditRoute: AdminLessonsLessonIdEditRoute,
+  AdminLessonsLessonIdReservationsRoute: AdminLessonsLessonIdReservationsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

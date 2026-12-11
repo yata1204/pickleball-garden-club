@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Phase 1 uses static mock data in src/lib/mock-data.ts; no backend yet (user requested frontend only).
+- Shared header/footer live in src/components/SiteLayout.tsx, used from __root.tsx.
