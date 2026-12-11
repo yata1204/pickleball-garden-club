@@ -30,5 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Phase 1 uses static mock data in src/lib/mock-data.ts; no backend yet (user requested frontend only).
+- Data lives in Lovable Cloud; business rules (price, cancel fee, sort, list window) are pure functions in src/lib/rules.ts with tests in src/test/rules.test.ts.
+- Server logic: public.functions.ts (anon reads via admin client, published only), member.functions.ts, admin.functions.ts (has_role check first).
+- Notification emails are written to notification_log via src/lib/notify.server.ts until an email domain exists; swap that helper to send.
+- Login session limited to 5 min client-side (src/hooks/use-session.ts, AuthWatcher); signed-in pages live under src/routes/_authenticated/.
+- Payment is a mock PayPay screen (/pay/$lessonId); replace payAndBook with a real provider later.
 - Shared header/footer live in src/components/SiteLayout.tsx, used from __root.tsx.

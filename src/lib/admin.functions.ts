@@ -78,15 +78,3 @@ export const adminNotifications = createServerFn({ method: "GET" }).middleware([
   return data ?? [];
 });
 
-export const seedTestAccounts = createServerFn({ method: "POST" }).handler(async () => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const out: string[] = [];
-  for (const [email, name, isAdmin] of [["pickle_customer@test.jp", "テスト 受講者", false], ["pickle_admin@test.jp", "テスト 運営者", true]] as const) {
-    const { data, error } = await supabaseAdmin.auth.admin.createUser({ email, password: "test1234", email_confirm: true, user_metadata: { full_name: name, birth_month: "1990-01", gender: "未回答", phone: "090-0000-0000" } });
-    if (error || !data.user) { out.push(`${email}: ${error?.message}`); continue; }
-    await supabaseAdmin.from("profiles").update({ must_set_password: false }).eq("id", data.user.id);
-    if (isAdmin) await supabaseAdmin.from("user_roles").insert({ user_id: data.user.id, role: "admin" });
-    out.push(`${email}: ok`);
-  }
-  return out;
-});
