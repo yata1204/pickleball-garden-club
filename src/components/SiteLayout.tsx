@@ -1,14 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Leaf } from "lucide-react";
+import { useSession } from "@/hooks/use-session";
 
-const nav = [
-  { to: "/", label: "レッスン" },
-  { to: "/mypage", label: "マイページ" },
-  { to: "/admin", label: "運営管理" },
-] as const;
+const linkCls = "whitespace-nowrap rounded-full px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground";
+const active = { className: "bg-secondary !text-foreground font-medium" };
 
 export function SiteLayout({ children }: { children: ReactNode }) {
+  const { session } = useSession();
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -18,19 +17,16 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <span className="hidden font-display text-xl font-semibold tracking-tight sm:inline">Pickle Lesson</span>
           </Link>
           <nav className="flex gap-1 text-sm">
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
-                className="whitespace-nowrap rounded-full px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                activeProps={{ className: "bg-secondary !text-foreground font-medium" }}>
-                {n.label}
-              </Link>
-            ))}
+            <Link to="/" activeOptions={{ exact: true }} className={linkCls} activeProps={active}>レッスン</Link>
+            {session ? <Link to="/mypage" className={linkCls} activeProps={active}>マイページ</Link>
+              : <Link to="/login" className={linkCls} activeProps={active}>ログイン</Link>}
+            <Link to="/admin" className={linkCls} activeProps={active}>運営管理</Link>
           </nav>
         </div>
       </header>
       <main className="flex-1">{children}</main>
       <footer className="border-t border-border/60 bg-secondary/40 py-6 text-center text-xs text-muted-foreground">
-        画面確認用のプロトタイプです（表示データはサンプル）
+        PayPay決済はテスト用の仮画面です。通知メールは現在送信されず、記録のみ行われます。
       </footer>
     </div>
   );
@@ -59,4 +55,14 @@ export function UndefinedNote({ items }: { items: string[] }) {
 
 export function LevelBadge({ level }: { level: string }) {
   return <span className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">{level}</span>;
+}
+
+export const inputCls = "w-full rounded-xl border border-input bg-background px-3 py-2 text-sm outline-hidden focus:ring-2 focus:ring-ring";
+
+export function Field({ label, children }: { label: string; children: ReactNode }) {
+  return <label className="block space-y-1.5 text-sm"><span className="font-medium">{label}</span>{children}</label>;
+}
+
+export function Meta(title: string, description: string) {
+  return { meta: [{ title: `${title}｜Pickle Lesson` }, { name: "description", content: description }, { property: "og:title", content: `${title}｜Pickle Lesson` }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] };
 }
